@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>腸病毒防治衛教指南 - 響應式網頁</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        /* 基本設置與字體 */
+        :root {
+            --color-primary: #A0A8E0; /* 淡紫色 (專業、平靜) */
+            --color-secondary: #F3D9E8; /* 淡粉色 (溫和、關懷) */
+            --color-text-dark: #333333;
+            --color-text-light: #ffffff;
+            --color-background: #ffffff;
+            --color-card-bg: #f7f7f7;
+            --color-warning: #E05A70; /* 警示色：紅色調 */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            line-height: 1.6;
+            color: var(--color-text-dark);
+            background-color: var(--color-background);
+            scroll-behavior: smooth;
+        }
+
+        /* 標題區塊 */
+        .header {
+            background-color: var(--color-primary);
+            color: var(--color-text-light);
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            font-weight: 300;
+        }
+
+        /* 內容容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* 衛教內容區塊 */
+        .section {
+            padding: 3rem 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--color-secondary);
+            border-radius: 2px;
+        }
+
+        /* 卡片佈局 (Flexbox for responsiveness) */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--color-card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            flex: 1 1 300px; /* 響應式基礎寬度 */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid var(--color-secondary);
+        }
+        
+        /* 針對重症警訊卡片使用警示色 */
+        .card.warning {
+            border-left: 5px solid var(--color-warning);
+            background-color: #ffe9ec; /* 更淺的警示背景 */
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        .card.warning h3 {
+             color: var(--color-warning);
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .card li::before {
+            content: '✓';
+            color: var(--color-primary);
+            font-weight: 700;
+            position: absolute;
+            left: 0;
+        }
+        
+        .card.warning li::before {
+             content: '❗';
+             color: var(--color-warning);
+        }
+        
+        /* 特殊區塊：重點提醒 */
+        .tip-section {
+            background-color: var(--color-secondary);
+            padding: 2rem 1rem;
+            margin-top: 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .tip-section h2 {
+            color: var(--color-text-dark);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .tip-section p {
+            font-size: 1.1rem;
+            color: var(--color-text-dark);
+        }
+
+        /* 頁尾 */
+        .footer {
+            background-color: var(--color-text-dark);
+            color: var(--color-text-light);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* 響應式設計 (Media Queries) */
+
+        /* 針對平板裝置 */
+        @media (max-width: 992px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.7rem;
+            }
+
+            .card-grid {
+                gap: 15px;
+            }
+            
+            .card {
+                flex: 1 1 45%; /* 在平板上顯示兩欄 */
+            }
+        }
+
+        /* 針對手機裝置 */
+        @media (max-width: 600px) {
+            .header {
+                padding: 1.5rem 1rem;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .card {
+                flex: 1 1 100%; /* 在手機上顯示單欄 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 頁面標題區塊 -->
+    <header class="header">
+        <h1>腸病毒防治與重症警訊</h1>
+        <p>掌握正確知識與預防方法，守護幼兒健康，遠離腸病毒威脅。</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 區塊 1: 腸病毒概論與傳播途徑 -->
+        <section id="overview" class="section">
+            <h2 class="section-title">一、腸病毒概論與傳播</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>什麼是腸病毒？</h3>
+                    <p>腸病毒是一群病毒的總稱，常見於夏季至初秋。幼兒為主要感染族群，且常引起手足口病或疱疹性咽峽炎。</p>
+                    <ul>
+                        <li><span role="img" aria-label="病毒">🦠</span> 包含克沙奇病毒、伊科病毒及腸病毒71型等</li>
+                        <li><span role="img" aria-label="年齡">👶</span> 5歲以下幼兒為重症高危險群</li>
+                        <li><span role="img" aria-label="感染">🤒</span> 感染後約 2~10 天發病，平均約 3~5 天</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>主要傳播途徑</h3>
+                    <p>腸病毒的傳染力強，主要經由下列方式傳播。</p>
+                    <ul>
+                        <li><span role="img" aria-label="排泄物">🚽</span> 糞口傳染 (吃到病人的糞便污染的食物或水)</li>
+                        <li><span role="img" aria-label="飛沫">🗣️</span> 飛沫傳染 (咳嗽、打噴嚏)</li>
+                        <li><span role="img" aria-label="接觸">🤝</span> 接觸傳染 (接觸病人的分泌物或受污染的環境)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 2: 症狀與重症警訊 -->
+        <section id="symptoms" class="section">
+            <h2 class="section-title">二、常見症狀與重症警訊</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>常見典型症狀</h3>
+                    <p>感染腸病毒後可能出現以下症狀，多數人會在 7~10 天內自行痊癒。</p>
+                    <ul>
+                        <li><span role="img" aria-label="發燒">🌡️</span> 持續高燒或發燒數日</li>
+                        <li><span role="img" aria-label="嘴巴">👅</span> 疱疹性咽峽炎：口腔後部出現水泡或潰瘍</li>
+                        <li><span role="img" aria-label="手腳">🦶</span> 手足口病：手掌、腳掌、屁股出現紅疹水泡</li>
+                    </ul>
+                </div>
+                <div class="card warning">
+                    <h3>⚡ 重症前兆警訊 (立即送醫)</h3>
+                    <p>一旦出現下列任一症狀，表示可能併發重症，請務必立即就醫！</p>
+                    <ul>
+                        <li><span role="img" aria-label="嗜睡">😴</span> 嗜睡、意識不清、活力不佳、手腳無力</li>
+                        <li><span role="img" aria-label="驚嚇">😱</span> 肌躍型抽搐 (無故驚嚇或突然全身肌肉收縮)</li>
+                        <li><span role="img" aria-label="嘔吐">🤮</span> 持續嘔吐 (特別是噴射狀嘔吐)</li>
+                        <li><span role="img" aria-label="呼吸急促">💨</span> 呼吸急促、心跳加快、臉色蒼白、冒冷汗</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 區塊 3: 預防與環境消毒 -->
+        <section id="prevention" class="section">
+            <h2 class="section-title">三、預防與環境消毒</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>個人衛生預防</h3>
+                    <p>勤洗手是預防腸病毒最有效的方法，酒精無效，需使用肥皂。</p>
+                    <ul>
+                        <li><span role="img" aria-label="洗手">🧼</span> 確實執行「濕、搓、沖、捧、擦」五步驟</li>
+                        <li><span role="img" aria-label="口罩">😷</span> 咳嗽或打噴嚏時，用衛生紙或手肘遮掩</li>
+                        <li><span role="img" aria-label="隔離">🚫</span> 生病時，應請假在家休息，避免傳染他人</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>環境消毒方法</h3>
+                    <p>腸病毒對酒精和清潔劑有抵抗性，應使用稀釋後的漂白水進行消毒。</p>
+                    <ul>
+                        <li><span role="img" aria-label="漂白水">🧴</span> 針對環境與器物表面：500 ppm 漂白水 (100cc漂白水 + 10公升水)</li>
+                        <li><span role="img" aria-label="嘔吐物">🤢</span> 處理病童排泄物或嘔吐物：1000 ppm 漂白水</li>
+                        <li><span role="img" aria-label="玩具">🧸</span> 玩具應經常清洗並消毒</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 重點提醒 -->
+        <div class="tip-section">
+            <h2>🚨 嬰幼兒特別提醒 🚨</h2>
+            <p>新生兒及幼兒感染腸病毒後，病情發展迅速，家長應密切觀察。若孩子食慾不振、無法吞嚥或活動力明顯下降，請立即尋求兒科專科醫師協助。</p>
+        </div>
+
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <p>版權所有 &copy; 2024 專業衛教資訊 | 資訊參考來源：衛生福利部疾病管制署。如有疑慮請諮詢專業醫療人員。</p>
+    </footer>
+
+</body>
+</html>
